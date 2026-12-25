@@ -1,0 +1,491 @@
+{
+  "entities": {
+    "Product": {
+      "title": "Product",
+      "description": "Outdoor hiking and climbing gear item available in the WildTrail Outdoor catalog.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 140,
+          "description": "Product display name in Thai or English."
+        },
+        "sku": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 40,
+          "pattern": "^[A-Z0-9\\-]+$",
+          "description": "Stock keeping unit identifier."
+        },
+        "category": {
+          "type": "string",
+          "enum": [
+            "tents",
+            "backpacks",
+            "climbing",
+            "footwear",
+            "cookware",
+            "lighting"
+          ],
+          "description": "Gear category key."
+        },
+        "price": {
+          "type": "number",
+          "description": "Selling price in THB."
+        },
+        "compareAtPrice": {
+          "type": "number",
+          "description": "Original price in THB if discounted."
+        },
+        "stock": {
+          "type": "integer",
+          "description": "Available inventory units."
+        },
+        "weightGrams": {
+          "type": "integer",
+          "description": "Gear weight in grams."
+        },
+        "specs": {
+          "type": "string",
+          "maxLength": 300,
+          "description": "Technical specifications summary."
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 2000,
+          "description": "Detailed product description."
+        },
+        "imageUrl": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 500,
+          "description": "Product image asset path or URL."
+        },
+        "variants": {
+          "type": "array",
+          "description": "Selectable size or color options (max 8)."
+        },
+        "featured": {
+          "type": "boolean",
+          "description": "Whether highlighted on storefront."
+        },
+        "active": {
+          "type": "boolean",
+          "description": "Whether visible and purchasable."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "name",
+        "sku",
+        "category",
+        "price",
+        "stock",
+        "description",
+        "imageUrl",
+        "featured",
+        "active",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Registered member profile and contact details (PII restricted to owner and admin).",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 160
+        },
+        "phone": {
+          "type": "string",
+          "maxLength": 30
+        },
+        "defaultAddress": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "role": {
+          "type": "string",
+          "enum": ["customer", "staff", "admin"]
+        },
+        "emailVerified": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "email",
+        "role",
+        "emailVerified",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "StaffRole": {
+      "title": "StaffRole",
+      "description": "RBAC permission record for staff and administrators.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 160
+        },
+        "displayName": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "role": {
+          "type": "string",
+          "enum": ["staff", "admin"]
+        },
+        "canManageProducts": {
+          "type": "boolean"
+        },
+        "canManageOrders": {
+          "type": "boolean"
+        },
+        "canManageUsers": {
+          "type": "boolean"
+        },
+        "canViewReports": {
+          "type": "boolean"
+        },
+        "assignedBy": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "email",
+        "displayName",
+        "role",
+        "canManageProducts",
+        "canManageOrders",
+        "canManageUsers",
+        "canViewReports",
+        "assignedBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "CartItem": {
+      "title": "CartItem",
+      "description": "Shopping cart item scoped to a specific verified user.",
+      "type": "object",
+      "properties": {
+        "productId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "name": {
+          "type": "string",
+          "maxLength": 140
+        },
+        "imageUrl": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "price": {
+          "type": "number"
+        },
+        "variant": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "quantity": {
+          "type": "integer"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "productId",
+        "name",
+        "imageUrl",
+        "price",
+        "variant",
+        "quantity",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Customer purchase order with shipping, payment, and fulfillment tracking.",
+      "type": "object",
+      "properties": {
+        "orderNumber": {
+          "type": "string",
+          "pattern": "^WT-[0-9]{4,10}$",
+          "maxLength": 24
+        },
+        "userId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "customerName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "customerEmail": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "customerPhone": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 30
+        },
+        "shippingAddress": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 500
+        },
+        "paymentMethod": {
+          "type": "string",
+          "enum": ["promptpay", "transfer", "cod"]
+        },
+        "itemsCount": {
+          "type": "integer"
+        },
+        "itemsSummary": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "subtotal": {
+          "type": "number"
+        },
+        "shippingFee": {
+          "type": "number"
+        },
+        "totalAmount": {
+          "type": "number"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "confirmed", "packing", "shipped", "delivered", "cancelled"]
+        },
+        "trackingNumber": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "orderMonth": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}$",
+          "maxLength": 7
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "orderNumber",
+        "userId",
+        "customerName",
+        "customerEmail",
+        "customerPhone",
+        "shippingAddress",
+        "paymentMethod",
+        "itemsCount",
+        "itemsSummary",
+        "subtotal",
+        "shippingFee",
+        "totalAmount",
+        "status",
+        "orderMonth",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "OrderItem": {
+      "title": "OrderItem",
+      "description": "Individual product line item within an order subcollection.",
+      "type": "object",
+      "properties": {
+        "orderId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "productId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "name": {
+          "type": "string",
+          "maxLength": 140
+        },
+        "category": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "imageUrl": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "variant": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "unitPrice": {
+          "type": "number"
+        },
+        "quantity": {
+          "type": "integer"
+        },
+        "lineTotal": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "orderId",
+        "productId",
+        "name",
+        "category",
+        "imageUrl",
+        "variant",
+        "unitPrice",
+        "quantity",
+        "lineTotal"
+      ]
+    },
+    "Notification": {
+      "title": "Notification",
+      "description": "Real-time notification for order updates, stock alerts, and staff queues.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "targetRole": {
+          "type": "string",
+          "enum": ["customer", "staff"]
+        },
+        "title": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "message": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "type": {
+          "type": "string",
+          "enum": ["order", "promo", "system"]
+        },
+        "orderId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "read": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "userId",
+        "targetRole",
+        "title",
+        "message",
+        "type",
+        "read",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Publicly readable catalog of WildTrail Outdoor gear; writable only by authorized staff or admin."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Member profiles containing PII; strictly readable/writable by profile owner or admin."
+    },
+    "/users/{userId}/cartItems/{itemId}": {
+      "schema": { "$ref": "#/entities/CartItem" },
+      "description": "Private real-time shopping cart items belonging to a verified user."
+    },
+    "/staffRoles/{userId}": {
+      "schema": { "$ref": "#/entities/StaffRole" },
+      "description": "RBAC roles and granular permissions managed exclusively by administrators."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Customer orders; readable by order owner or authorized staff/admin."
+    },
+    "/orders/{orderId}/items/{itemId}": {
+      "schema": { "$ref": "#/entities/OrderItem" },
+      "description": "Normalized order line items secured via Master Gate check on parent order."
+    },
+    "/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/Notification" },
+      "description": "User and staff real-time notifications."
+    }
+  }
+}

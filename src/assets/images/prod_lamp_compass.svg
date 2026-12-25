@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <linearGradient id="mapPaper" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f3efe6"/>
+      <stop offset="100%" stop-color="#ded7c6"/>
+    </linearGradient>
+    <linearGradient id="acrylicBase" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#cbd5e1" stop-opacity="0.35"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="12"/>
+      <feOffset dx="6" dy="14"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.38"/></feComponentTransfer>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <!-- Topographic Contour Map Background -->
+  <rect width="800" height="600" fill="url(#mapPaper)"/>
+  <g fill="none" stroke="#b89f7d" stroke-width="1.8" opacity="0.65">
+    <path d="M-20 120 Q160 60 320 140 T680 90 T820 160"/>
+    <path d="M-20 175 Q175 110 340 190 T690 140 T820 215"/>
+    <path d="M-20 240 Q190 175 370 250 T710 205 T820 280"/>
+    <path d="M-20 330 Q210 265 400 345 T720 300 T820 365"/>
+    <path d="M-20 420 Q200 370 410 450 T740 410 T820 465"/>
+    <path d="M-20 510 Q230 470 440 535 T750 515"/>
+    <ellipse cx="180" cy="410" rx="115" ry="65"/>
+    <ellipse cx="180" cy="410" rx="70" ry="38"/>
+    <ellipse cx="640" cy="180" rx="135" ry="85"/>
+    <ellipse cx="640" cy="180" rx="85" ry="50"/>
+  </g>
+  <!-- Map Blue Stream & Grid Lines -->
+  <path d="M510 0 C530 140 440 240 470 360 C500 470 430 540 455 600" fill="none" stroke="#60a5fa" stroke-width="4" opacity="0.55"/>
+  <g stroke="#94a3b8" stroke-width="1" opacity="0.35">
+    <line x1="200" y1="0" x2="200" y2="600"/><line x1="400" y1="0" x2="400" y2="600"/><line x1="600" y1="0" x2="600" y2="600"/>
+    <line x1="0" y1="200" x2="800" y2="200"/><line x1="0" y1="400" x2="800" y2="400"/>
+  </g>
+
+  <!-- Baseplate Compass Pro rotated naturally across map -->
+  <g filter="url(#shadow)" transform="translate(400,295) rotate(-24)">
+    <!-- Lanyard cord trailing off left -->
+    <path d="M-195 0 C-260 -20 -310 55 -355 30" fill="none" stroke="#1e293b" stroke-width="8" stroke-linecap="round"/>
+    <!-- Transparent Acrylic Baseplate -->
+    <rect x="-195" y="-105" width="390" height="210" rx="14" fill="url(#acrylicBase)" stroke="#94a3b8" stroke-width="3"/>
+    <!-- Ruler Edge Ticks (mm & inches) -->
+    <g stroke="#1e293b" stroke-width="2">
+      <line x1="-175" y1="-105" x2="-175" y2="-92"/><line x1="-155" y1="-105" x2="-155" y2="-96"/>
+      <line x1="-135" y1="-105" x2="-135" y2="-92"/><line x1="-115" y1="-105" x2="-115" y2="-96"/>
+      <line x1="-95" y1="-105" x2="-95" y2="-92"/><line x1="-75" y1="-105" x2="-75" y2="-96"/>
+      <line x1="-55" y1="-105" x2="-55" y2="-92"/><line x1="-35" y1="-105" x2="-35" y2="-96"/>
+      <line x1="-15" y1="-105" x2="-15" y2="-92"/><line x1="5" y1="-105" x2="5" y2="-96"/>
+      <line x1="25" y1="-105" x2="25" y2="-92"/>
+    </g>
+    <!-- Red Direction-of-Travel Arrow -->
+    <path d="M90 0 L172 0 M152 -14 L172 0 L152 14" fill="none" stroke="#dc2626" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Magnifying Lens Circle -->
+    <circle cx="-118" cy="-42" r="34" fill="#ffffff" fill-opacity="0.35" stroke="#64748b" stroke-width="2.5"/>
+
+    <!-- Rotating Luminous Compass Capsule -->
+    <circle cx="5" cy="0" r="88" fill="#0f172a" stroke="#334155" stroke-width="4"/>
+    <circle cx="5" cy="0" r="78" fill="#1e293b" stroke="#bef264" stroke-width="2" stroke-dasharray="3 6"/>
+    <!-- Inner liquid-filled dial -->
+    <circle cx="5" cy="0" r="64" fill="#f8fafc" fill-opacity="0.88" stroke="#64748b" stroke-width="2"/>
+    <!-- Meridian North Orientation Lines -->
+    <g stroke="#dc2626" stroke-width="1.8" opacity="0.55">
+      <line x1="-22" y1="-55" x2="-22" y2="55"/>
+      <line x1="5" y1="-55" x2="5" y2="55"/>
+      <line x1="32" y1="-55" x2="32" y2="55"/>
+    </g>
+    <!-- Magnetic Needle (Red North / White South) -->
+    <g transform="translate(5,0) rotate(28)">
+      <polygon points="0,-52 9,0 -9,0" fill="#dc2626"/>
+      <polygon points="0,52 9,0 -9,0" fill="#e2e8f0" stroke="#475569" stroke-width="1.5"/>
+      <circle cx="0" cy="0" r="7" fill="#d97706" stroke="#1e293b" stroke-width="2"/>
+    </g>
+  </g>
+</svg>

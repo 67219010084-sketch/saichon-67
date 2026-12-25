@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <radialGradient id="bgStone" cx="50%" cy="42%" r="72%">
+      <stop offset="0%" stop-color="#d6d3cd"/>
+      <stop offset="70%" stop-color="#aba79f"/>
+      <stop offset="100%" stop-color="#87827a"/>
+    </radialGradient>
+    <linearGradient id="nanoBody" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#3f464d"/>
+      <stop offset="100%" stop-color="#191c1f"/>
+    </linearGradient>
+    <radialGradient id="nanoLed" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="50%" stop-color="#fef08a"/>
+      <stop offset="100%" stop-color="#94a3b8"/>
+    </radialGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="10"/>
+      <feOffset dx="0" dy="12"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.35"/></feComponentTransfer>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="800" height="600" fill="url(#bgStone)"/>
+  <g filter="url(#shadow)">
+    <!-- Thin Ultralight Orange Reflective Bungee Cord Loop -->
+    <path d="M325 270 C180 270 155 375 265 425 C365 470 535 460 605 395 C665 340 615 265 475 270" fill="none" stroke="#ea580c" stroke-width="11" stroke-linecap="round"/>
+    <path d="M325 270 C180 270 155 375 265 425 C365 470 535 460 605 395 C665 340 615 265 475 270" fill="none" stroke="#fed7aa" stroke-width="2" stroke-dasharray="6 8" opacity="0.8"/>
+    <!-- Cord Lock Toggle -->
+    <rect x="572" y="388" width="28" height="20" rx="6" fill="#1f2428" transform="rotate(-25,586,398)"/>
+
+    <!-- Tiny Matchbox-sized Ultralight NanoHead Body -->
+    <rect x="330" y="218" width="140" height="92" rx="18" fill="url(#nanoBody)" stroke="#586068" stroke-width="2"/>
+    <rect x="342" y="228" width="116" height="72" rx="12" fill="#121417"/>
+    <!-- Two main mini LEDs + Red LED -->
+    <circle cx="384" cy="264" r="22" fill="#272c30" stroke="#64748b" stroke-width="2"/>
+    <circle cx="384" cy="264" r="15" fill="url(#nanoLed)"/>
+    <circle cx="432" cy="264" r="14" fill="#272c30" stroke="#64748b" stroke-width="2"/>
+    <circle cx="432" cy="264" r="9" fill="#f87171"/>
+    <!-- Micro Power Button -->
+    <rect x="382" y="212" width="36" height="9" rx="4" fill="#ea580c"/>
+  </g>
+</svg>

@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <radialGradient id="bgWet" cx="50%" cy="38%" r="72%">
+      <stop offset="0%" stop-color="#353d42"/>
+      <stop offset="65%" stop-color="#1c2124"/>
+      <stop offset="100%" stop-color="#101315"/>
+    </radialGradient>
+    <pattern id="carbonWeave" width="14" height="14" patternUnits="userSpaceOnUse">
+      <rect width="14" height="14" fill="#1f2326"/>
+      <rect x="0" y="0" width="7" height="7" fill="#2b3035"/>
+      <rect x="7" y="7" width="7" height="7" fill="#2b3035"/>
+    </pattern>
+    <linearGradient id="bumperGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#3c4247"/>
+      <stop offset="100%" stop-color="#181b1d"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="14"/>
+      <feOffset dx="0" dy="18"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.65"/></feComponentTransfer>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="800" height="600" fill="url(#bgWet)"/>
+  <path d="M40 410 L760 410 L795 560 L5 560 Z" fill="#23282c"/>
+
+  <g filter="url(#shadow)" transform="translate(190,170) rotate(-6)">
+    <!-- Rubberized Shock Bumper Corners -->
+    <rect x="-12" y="-12" width="444" height="264" rx="34" fill="url(#bumperGrad)" stroke="#4c545b" stroke-width="2"/>
+    <!-- Carbon Fiber Shell -->
+    <rect x="12" y="10" width="396" height="220" rx="22" fill="url(#carbonWeave)" stroke="#3e454b" stroke-width="2"/>
+    <!-- Orange waterproof trim accent -->
+    <rect x="34" y="28" width="10" height="184" rx="5" fill="#ea580c"/>
+    <!-- Power Button & 4 Charge LEDs -->
+    <circle cx="88" cy="120" r="22" fill="#16191c" stroke="#525a62" stroke-width="2.5"/>
+    <path d="M88 109 L88 119 M80 114 A11 11 0 1 0 96 114" fill="none" stroke="#e2e8f0" stroke-width="2.5" stroke-linecap="round"/>
+    <g fill="#38bdf8">
+      <circle cx="132" cy="120" r="4.5"/>
+      <circle cx="150" cy="120" r="4.5"/>
+      <circle cx="168" cy="120" r="4.5"/>
+      <circle cx="186" cy="120" r="4.5"/>
+    </g>
+    <!-- Sealed IP67 USB-C / USB-A Port Cap -->
+    <rect x="342" y="45" width="44" height="150" rx="10" fill="#16191c" stroke="#475569" stroke-width="2"/>
+    <rect x="354" y="68" width="20" height="44" rx="5" fill="#090b0d" stroke="#f97316" stroke-width="1.5"/>
+    <rect x="356" y="132" width="16" height="36" rx="8" fill="#090b0d" stroke="#94a3b8" stroke-width="1.5"/>
+  </g>
+  <!-- Braided USB-C Cable coiled on right -->
+  <path d="M595 360 C650 360 675 415 620 445 C560 475 510 420 555 390" fill="none" stroke="#d97706" stroke-width="8" stroke-linecap="round"/>
+</svg>

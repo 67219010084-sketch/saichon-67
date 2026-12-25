@@ -1,0 +1,6 @@
+{
+  "name": "WildTrail Outdoor",
+  "description": "ร้านค้าอุปกรณ์เดินป่าและปีนเขาครบวงจร พร้อมระบบจัดการคำสั่งซื้อ สต็อกสินค้า สิทธิ์เจ้าหน้าที่ และรายงานยอดขายแบบเรียลไทม์",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

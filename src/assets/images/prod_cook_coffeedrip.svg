@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <radialGradient id="bgWarm" cx="52%" cy="35%" r="75%">
+      <stop offset="0%" stop-color="#4e4438"/>
+      <stop offset="58%" stop-color="#2c2620"/>
+      <stop offset="100%" stop-color="#171411"/>
+    </radialGradient>
+    <linearGradient id="woodDesk" x1="0" y1="0" x2="1" y2="0.4">
+      <stop offset="0%" stop-color="#5c4632"/>
+      <stop offset="50%" stop-color="#4b3827"/>
+      <stop offset="100%" stop-color="#35271b"/>
+    </linearGradient>
+    <linearGradient id="tiBody" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#7c8287"/>
+      <stop offset="28%" stop-color="#bfc5ca"/>
+      <stop offset="55%" stop-color="#949aa0"/>
+      <stop offset="88%" stop-color="#61666b"/>
+      <stop offset="100%" stop-color="#484d52"/>
+    </linearGradient>
+    <linearGradient id="meshGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#b4bcc2"/>
+      <stop offset="50%" stop-color="#788087"/>
+      <stop offset="100%" stop-color="#4b5258"/>
+    </linearGradient>
+    <radialGradient id="coffeeLiquid" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#6b3e1b"/>
+      <stop offset="70%" stop-color="#3c200b"/>
+      <stop offset="100%" stop-color="#211004"/>
+    </radialGradient>
+    <pattern id="microMesh" width="8" height="8" patternUnits="userSpaceOnUse">
+      <path d="M0 4 L8 4 M4 0 L4 8" stroke="#394046" stroke-width="1" opacity="0.45"/>
+    </pattern>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="12"/>
+      <feOffset dx="0" dy="14"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.55"/></feComponentTransfer>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="800" height="600" fill="url(#bgWarm)"/>
+  <!-- Morning light beam -->
+  <polygon points="100,0 440,0 640,600 220,600" fill="#fde68a" opacity="0.06"/>
+  <!-- Timber camp table -->
+  <path d="M0 420 L800 420 L800 600 L0 600 Z" fill="url(#woodDesk)"/>
+  <line x1="0" y1="422" x2="800" y2="422" stroke="#7d6146" stroke-width="2" opacity="0.5"/>
+
+  <g filter="url(#shadow)">
+    <!-- Titanium Mug Base -->
+    <path d="M295 305 L505 305 L495 480 C495 496 305 496 305 480 Z" fill="url(#tiBody)" stroke="#555b60" stroke-width="1.5"/>
+    <!-- Mug folding wire handle -->
+    <path d="M505 338 L556 338 C570 338 574 348 574 362 L574 432 C574 446 570 456 556 456 L500 456" fill="none" stroke="#aeb5bc" stroke-width="8" stroke-linecap="round"/>
+    <path d="M505 338 L556 338 C570 338 574 348 574 362 L574 432 C574 446 570 456 556 456 L500 456" fill="none" stroke="#646a70" stroke-width="2" stroke-linecap="round"/>
+    <!-- Mug rim -->
+    <ellipse cx="400" cy="305" rx="108" ry="20" fill="#2c3034" stroke="#c8ced4" stroke-width="3"/>
+
+    <!-- Foldable Titanium Dripper Base Plate sitting on mug -->
+    <ellipse cx="400" cy="302" rx="126" ry="22" fill="url(#tiBody)" stroke="#d7dde3" stroke-width="2"/>
+    <ellipse cx="400" cy="302" rx="88" ry="14" fill="#1e2226"/>
+
+    <!-- Origami/Conical Micro-Mesh Dripper Cone -->
+    <polygon points="275,145 525,145 436,298 364,298" fill="url(#meshGrad)" stroke="#d2d8de" stroke-width="2"/>
+    <polygon points="275,145 525,145 436,298 364,298" fill="url(#microMesh)"/>
+    <!-- Faceted Titanium Ribs -->
+    <line x1="335" y1="152" x2="380" y2="298" stroke="#dce2e8" stroke-width="3"/>
+    <line x1="400" y1="155" x2="400" y2="298" stroke="#e4e9ee" stroke-width="3.5"/>
+    <line x1="465" y1="152" x2="420" y2="298" stroke="#a6aeb5" stroke-width="3"/>
+    <!-- Top Rim & Coffee Bloom Inside -->
+    <ellipse cx="400" cy="145" rx="125" ry="25" fill="#2b211a" stroke="#dce1e6" stroke-width="4"/>
+    <ellipse cx="400" cy="151" rx="106" ry="17" fill="url(#coffeeLiquid)"/>
+    <ellipse cx="385" cy="149" rx="45" ry="7" fill="#c27a3e" opacity="0.45"/>
+
+    <!-- Extra folded spare dripper lying on table left -->
+    <g transform="translate(95,455) rotate(-14)">
+      <polygon points="0,12 135,0 135,68 0,54" fill="url(#tiBody)" stroke="#c5ccd3" stroke-width="1.5"/>
+      <polygon points="10,16 125,6 125,60 10,49" fill="url(#microMesh)"/>
+    </g>
+  </g>
+</svg>
